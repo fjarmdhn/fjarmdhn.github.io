@@ -14,6 +14,16 @@ test('hero shows the name as the only h1, the tagline, and both buttons', () => 
   expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact')
 })
 
+test('hero offers the CV in English and Indonesian as PDF downloads', () => {
+  render(<Hero />)
+  const en = screen.getByRole('link', { name: 'Download CV' })
+  expect(en).toHaveAttribute('href', '/cv/CV-Muhamad-Fajar-Ramadhan-EN.pdf')
+  expect(en).toHaveAttribute('download')
+  const id = screen.getByRole('link', { name: 'CV (Bahasa Indonesia)' })
+  expect(id).toHaveAttribute('href', '/cv/CV-Muhamad-Fajar-Ramadhan-ID.pdf')
+  expect(id).toHaveAttribute('download')
+})
+
 test('hero shows the portrait, the fact strip and the core stack', () => {
   render(<Hero />)
   expect(screen.getByRole('img', { name: `Portrait of ${profile.name}` })).toHaveAttribute('src', '/images/profile.webp')

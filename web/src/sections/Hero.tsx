@@ -31,6 +31,9 @@ export function Hero() {
             <a href="#projects" className={primary}>
               View projects
             </a>
+            <a href={profile.cv.en} download className={secondary}>
+              Download CV
+            </a>
             <a href="#contact" className={secondary}>
               Contact
             </a>
@@ -38,6 +41,13 @@ export function Hero() {
           <p className="mt-6 flex gap-5 text-sm font-medium text-neutral-600 dark:text-neutral-400">
             <ExternalLink href={profile.github}>GitHub</ExternalLink>
             <ExternalLink href={profile.linkedin}>LinkedIn</ExternalLink>
+            <a
+              href={profile.cv.id}
+              download
+              className="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:focus-visible:outline-accent-dark"
+            >
+              CV (Bahasa Indonesia)
+            </a>
           </p>
         </div>
         <div className="relative mx-auto w-64 sm:w-80 md:w-full md:max-w-sm">
