@@ -1,3 +1,10 @@
+import { Navbar } from './components/Navbar'
+
 export default function App() {
-  return <main id="main">Portfolio</main>
+  return (
+    <>
+      <Navbar />
+      <main id="main">Portfolio</main>
+    </>
+  )
 }
