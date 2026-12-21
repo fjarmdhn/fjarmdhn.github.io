@@ -1,0 +1,34 @@
+import { render, screen } from '@testing-library/react'
+import { profile } from '../data/profile'
+import { Contact } from './Contact'
+import { Hero } from './Hero'
+
+test('hero shows the name as the only h1, the tagline, and both buttons', () => {
+  render(<Hero />)
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.name)
+  expect(screen.getByText('Backend Developer — Laravel · ERP & SaaS systems')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#projects')
+  expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact')
+})
+
+test('external links open safely', () => {
+  render(
+    <>
+      <Hero />
+      <Contact />
+    </>,
+  )
+  const external = screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('https://'))
+  expect(external.length).toBeGreaterThanOrEqual(4)
+  for (const a of external) {
+    expect(a).toHaveAttribute('target', '_blank')
+    expect(a.getAttribute('rel')).toContain('noopener')
+  }
+})
+
+test('contact offers a mailto link and no form', () => {
+  const { container } = render(<Contact />)
+  expect(screen.getByRole('link', { name: /email/i })).toHaveAttribute('href', `mailto:${profile.email}`)
+  expect(container.querySelector('form')).toBeNull()
+})
