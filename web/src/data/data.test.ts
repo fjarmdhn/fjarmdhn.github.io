@@ -19,7 +19,7 @@ test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () =>
 })
 
 test('earlier work lists the older builds and the UI/UX designs', () => {
-  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Furniture Website', 'Agency Website', 'Boarding House Website', 'Bumi Paseban'])
+  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website', 'Bumi Paseban'])
 })
 
 test('project ids are unique', () => {
@@ -73,7 +73,7 @@ test('Bumi Paseban is described as a hotel and resort website', () => {
 })
 
 test('UI/UX design cards link to their Dribbble shots', () => {
-  for (const t of ['Furniture Website', 'Agency Website', 'Boarding House Website']) {
+  for (const t of ['Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website']) {
     const p = earlierWork.find((x) => x.title === t)
     expect(p?.url, t).toMatch(/^https:\/\/dribbble\.com\/shots\//)
     expect(p?.stack, t).toEqual(['Figma'])
