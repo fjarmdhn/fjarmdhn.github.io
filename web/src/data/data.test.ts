@@ -57,3 +57,7 @@ test('core stack items all appear in a skill group', () => {
   expect(coreStack.length).toBeGreaterThan(0)
   for (const s of coreStack) expect(known, s).toContain(s)
 })
+
+test('earlier work uses numbered panels, not old screenshots', () => {
+  for (const p of earlierWork) expect(p.image, p.title).toBeUndefined()
+})

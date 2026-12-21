@@ -14,8 +14,8 @@ export function Projects() {
       </div>
       <h3 className="mb-5 mt-14 text-lg font-semibold">Earlier work</h3>
       <div className={`${grid} items-start`}>
-        {earlierWork.map((p) => (
-          <ProjectCard key={p.id} project={p} />
+        {earlierWork.map((p, i) => (
+          <ProjectCard key={p.id} project={p} index={i} />
         ))}
       </div>
     </Section>
