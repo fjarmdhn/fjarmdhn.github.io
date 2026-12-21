@@ -2,8 +2,8 @@ import type { Profile } from './types'
 
 export const profile: Profile = {
   name: 'Muhamad Fajar Ramadhan',
-  title: 'Backend Developer',
-  tagline: 'Backend Developer — Laravel · ERP & SaaS systems',
+  title: 'Full-Stack Developer',
+  tagline: 'Full-Stack Developer — Laravel · React · ERP & SaaS systems',
   email: 'mfajarramadhan211+portfolio@gmail.com',
   github: 'https://github.com/fjarmdhn',
   linkedin: 'https://www.linkedin.com/in/fjarmdhn/',

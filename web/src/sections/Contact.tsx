@@ -10,7 +10,7 @@ export function Contact() {
           Have a project <span className="text-accent dark:text-accent-dark">in mind?</span>
         </p>
         <p className="mt-4 max-w-xl text-neutral-600 dark:text-neutral-400">
-          Open to backend and full-stack roles. The quickest way to reach me is email.
+          Open to full-stack and backend roles. The quickest way to reach me is email.
         </p>
         <p className="mt-8 flex flex-wrap items-center gap-5">
           <a

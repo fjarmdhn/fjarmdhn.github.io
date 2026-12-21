@@ -20,7 +20,7 @@ export function Hero() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
             <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-            Open to backend roles
+            Open to full-stack roles
           </p>
           <p className="text-sm font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">Hello, I'm</p>
           <h1 className="mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">

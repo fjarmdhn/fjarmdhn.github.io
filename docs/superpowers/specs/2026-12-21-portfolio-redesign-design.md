@@ -72,7 +72,7 @@ Fajar chose approach 2 (Tailwind specified by him; remaining stack is my call).
 About, Contact. Sticky top navbar with anchor links and a light/dark toggle.
 Projects come right after Hero because that is what a recruiter wants to see.
 
-- **Hero:** name, one-line positioning ("Backend Developer — Laravel · ERP &
+- **Hero:** name, one-line positioning ("Full-Stack Developer — Laravel · React · ERP &
   SaaS systems"), two buttons (View projects, Contact), GitHub and LinkedIn.
 - **Projects:** card grid. ERP, CMS, SaaS POS, AFS Manufacture, Bumi Paseban,
   plus a smaller "Earlier work" row (Service AC, Pengaduan, Web Profile) using

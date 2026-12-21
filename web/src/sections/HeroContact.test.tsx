@@ -9,7 +9,7 @@ test('hero shows the name as the only h1, the tagline, and both buttons', () => 
   render(<Hero />)
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.name)
-  expect(screen.getByText('Backend Developer — Laravel · ERP & SaaS systems')).toBeInTheDocument()
+  expect(screen.getByText('Full-Stack Developer — Laravel · React · ERP & SaaS systems')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#projects')
   expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact')
 })
