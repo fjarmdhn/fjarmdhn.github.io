@@ -8,7 +8,8 @@ export const experience: ExperienceItem[] = [
     bullets: [
       'Develop new features and maintain core modules of the company internal ERP and Cylinder Management System (CMS) using Laravel, MySQL and React.',
       'Own features end to end, from database and API to React screens, working with other developers and the business team.',
-      'Troubleshoot and tune slow endpoints; moving large collections from transform to each cut memory use by up to ~30%.',
+      'Troubleshoot and tune slow endpoints with Postman and query optimisation; moving large collections from transform to each cut memory use by up to ~30%.',
+      'Work in an Agile team using Git and Trello.',
     ],
   },
   {

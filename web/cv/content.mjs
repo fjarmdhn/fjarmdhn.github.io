@@ -18,17 +18,17 @@ export const content = {
     title: 'Full-Stack Developer',
     labels: { profile: 'Profil', experience: 'Pengalaman', education: 'Pendidikan', portfolio: 'Portofolio', skills: 'Kemampuan' },
     profile:
-      'Developer web berfokus back-end dari Bogor. Membangun sistem bisnis dengan Laravel, dari modul ERP hingga SaaS multi-tenant, beserta layar React di atasnya. Lulusan SMK Rekayasa Perangkat Lunak (2021), kini menempuh S1 Sistem Informasi sambil bekerja. Senang bekerja sama dengan orang lain untuk merilis proyek web yang dipakai setiap hari.',
+      'Saya developer web dari Bogor, lebih banyak di sisi back-end. Sehari-hari saya membangun sistem bisnis dengan Laravel, dari modul ERP sampai SaaS multi-tenant, lalu menyambungkannya ke tampilan React. Saya lulusan SMK jurusan Rekayasa Perangkat Lunak (2021) dan sekarang kuliah S1 Sistem Informasi sambil bekerja. Saya paling senang membuat aplikasi yang benar-benar dipakai orang setiap hari, dan belajar bareng tim.',
     experience: [
       {
         role: 'Back End Developer',
         org: 'PT. Andalan Fluid Sistem · Kontrak',
         period: 'Feb 2024 – Sekarang',
         bullets: [
-          'Mengembangkan fitur baru dan memelihara berbagai modul inti pada sistem ERP dan Cylinder Management System (CMS) internal perusahaan menggunakan Laravel, MySQL, dan React.',
-          'Mengerjakan fitur secara end-to-end, dari database dan API hingga layar React, bersama developer lain dan tim bisnis.',
-          'Menganalisis dan mengoptimalkan endpoint yang lambat dengan Postman dan optimasi query; memindahkan koleksi data besar dari transform ke each menurunkan pemakaian memori hingga ~30%.',
-          'Berkolaborasi dalam tim Agile dengan Git dan Trello.',
+          'Mengembangkan fitur baru dan merawat modul-modul inti di ERP serta Cylinder Management System (CMS) internal perusahaan, dengan Laravel, MySQL, dan React.',
+          'Mengerjakan fitur dari awal sampai akhir, mulai dari database dan API sampai tampilan React, bersama developer lain dan tim bisnis.',
+          'Mencari penyebab dan mempercepat endpoint yang lambat dengan Postman dan optimasi query. Salah satunya, mengganti transform dengan each pada koleksi data besar, yang menekan pemakaian memori hingga ~30%.',
+          'Bekerja dalam tim Agile, memakai Git untuk kode dan Trello untuk membagi tugas.',
         ],
       },
       {
@@ -36,9 +36,9 @@ export const content = {
         org: 'Web Development · Freelance',
         period: 'Jun 2023 – Sekarang',
         bullets: [
-          'Merancang, membangun, dan merilis lebih dari 5 aplikasi web kustom end-to-end dengan Laravel di back-end serta Bootstrap, Tailwind, atau React di antarmuka, termasuk SaaS POS multi-tenant dan website profil perusahaan.',
+          'Merancang, membangun, dan merilis lebih dari 5 aplikasi web sesuai pesanan, dari awal sampai rilis. Back-end memakai Laravel, tampilannya dengan Bootstrap, Tailwind, atau React, termasuk SaaS POS multi-tenant dan website profil perusahaan.',
           'Menerapkan dasar keamanan web: validasi data, sanitasi input, enkripsi, dan autentikasi pengguna.',
-          'Membangun aplikasi dinamis sesuai kebutuhan klien, termasuk CMS untuk website profil perusahaan dan fitur interaktif.',
+          'Membangun aplikasi sesuai kebutuhan klien, termasuk CMS untuk website profil perusahaan dan fitur-fitur interaktif.',
         ],
       },
     ],
@@ -59,7 +59,7 @@ export const content = {
     title: 'Full-Stack Developer',
     labels: { profile: 'Profile', experience: 'Experience', education: 'Education', portfolio: 'Portfolio', skills: 'Skills' },
     profile:
-      'Backend-focused web developer from Bogor. I build business systems with Laravel, from ERP modules to multi-tenant SaaS, plus the React screens on top of them. Software engineering graduate from vocational school (2021), now pursuing a Bachelor of Information Systems while working. I like working with other people to ship web projects that are used every day.',
+      'I am a web developer from Bogor, mostly on the back-end side. Day to day I build business systems with Laravel, from ERP modules to multi-tenant SaaS, and connect them to React front ends. I graduated from vocational school in software engineering (2021) and am now studying for a Bachelor of Information Systems while working. I enjoy building apps that people really use every day, and learning alongside a team.',
     experience: [
       {
         role: 'Back End Developer',
