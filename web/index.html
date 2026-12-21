@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Muhamad Fajar Ramadhan — Full-Stack Developer. Laravel, React, ERP and SaaS systems." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Muhamad Fajar Ramadhan — Full-Stack Developer</title>
+    <script>
+      // Apply the theme before first paint; same rule as resolveTheme() in src/theme/theme.ts.
+      (function () {
+        var s = null;
+        try { s = localStorage.getItem('theme'); } catch (e) {}
+        var dark = s === 'dark' || (s !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
