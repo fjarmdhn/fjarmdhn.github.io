@@ -14,6 +14,6 @@ test.each([
 
 test('buildStats lists years, featured projects and the approved memory figure', () => {
   const stats = buildStats(new Date('2026-12-21'))
-  expect(stats.map((s) => s.value)).toEqual(['2+', String(projects.length), '~30%'])
+  expect(stats.map((s) => s.value)).toEqual(['3+', String(projects.length), '~30%'])
   expect(stats).toHaveLength(3)
 })

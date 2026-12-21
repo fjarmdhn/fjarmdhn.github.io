@@ -12,12 +12,13 @@ export const experience: ExperienceItem[] = [
     ],
   },
   {
-    role: 'Freelance Web Developer',
-    company: 'Remote / Freelance',
-    period: '2021 – 2022',
+    role: 'Freelance Full Stack Developer',
+    company: 'Freelance',
+    period: 'Jun 2023 – Present',
     bullets: [
-      'Built front end and back end for client websites with Laravel and Bootstrap.',
-      'Focused on responsive, visually clear pages that perform well.',
+      'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap or Tailwind on the front end.',
+      'Applied web security basics: input validation and sanitisation, encryption and user authentication.',
+      'Built dynamic applications for client requirements, including content management systems and interactive features.',
     ],
   },
 ]

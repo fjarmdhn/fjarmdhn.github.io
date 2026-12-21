@@ -48,7 +48,7 @@ test('skill groups are Backend, Frontend, Tools & DevOps and none is empty', () 
 })
 
 test('experience lists two roles, newest first, each with bullets', () => {
-  expect(experience.map((e) => e.role)).toEqual(['Web Developer', 'Freelance Web Developer'])
+  expect(experience.map((e) => e.role)).toEqual(['Web Developer', 'Freelance Full Stack Developer'])
   for (const e of experience) expect(e.bullets.length, e.role).toBeGreaterThanOrEqual(2)
 })
 
@@ -65,4 +65,14 @@ test('core stack items all appear in a skill group', () => {
 
 test('earlier work uses numbered panels, not old screenshots', () => {
   for (const p of earlierWork) expect(p.image, p.title).toBeUndefined()
+})
+
+test('freelance role starts in June 2023 and is ongoing', () => {
+  const freelance = experience.find((e) => e.role === 'Freelance Full Stack Developer')
+  expect(freelance?.period).toBe('Jun 2023 – Present')
+})
+
+test('Bumi Paseban is described as a hotel and resort website', () => {
+  const bp = earlierWork.find((p) => p.id === 'bumi-paseban')
+  expect(bp?.summary).toMatch(/hotel/i)
 })
