@@ -9,14 +9,25 @@ const statusLabel: Record<ProjectStatus, string> = {
   archived: 'Archived',
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, index }: { project: Project; index?: number }) {
   // Private projects never expose a link or screenshot, whatever the data says.
   const isPrivate = project.status === 'private'
   const url = isPrivate ? undefined : project.url
   const image = isPrivate ? undefined : project.image
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+      {!image && index !== undefined && (
+        <div
+          data-testid="project-panel"
+          aria-hidden="true"
+          className="flex h-28 items-end bg-gradient-to-br from-accent/15 via-accent/5 to-transparent px-5 pb-3 dark:from-accent-dark/20 dark:via-accent-dark/5"
+        >
+          <span className="text-5xl font-extrabold tracking-tight text-accent/70 dark:text-accent-dark/70">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        </div>
+      )}
       {image && (
         <img src={image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-video w-full object-cover object-top" />
       )}

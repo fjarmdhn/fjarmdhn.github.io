@@ -5,9 +5,9 @@
 
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  /* Accent: teal. 700 on white = 5.5:1; 400 on near-black = 8:1 */
-  --color-accent: #0f766e;
-  --color-accent-dark: #2dd4bf;
+  /* Accent: blue, matches the portrait background. White on accent = 6.4:1; accent-dark on near-black = 7.5:1 */
+  --color-accent: #2546e6;
+  --color-accent-dark: #8aa0ff;
 }
 
 @layer base {
@@ -16,7 +16,7 @@
     scroll-padding-top: 4.5rem;
   }
   body {
-    @apply bg-white text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-200;
+    @apply bg-neutral-50 text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-200;
   }
 }
 

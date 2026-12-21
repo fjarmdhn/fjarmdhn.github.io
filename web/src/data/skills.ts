@@ -5,3 +5,5 @@ export const skillGroups: SkillGroup[] = [
   { name: 'Frontend', skills: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'React Query', 'HTML', 'CSS', 'Bootstrap'] },
   { name: 'Tools & DevOps', skills: ['Git', 'GitHub', 'Postman', 'Figma'] },
 ]
+
+export const coreStack = ['Laravel', 'PHP', 'MySQL', 'REST API', 'React', 'TypeScript', 'Tailwind CSS', 'Git']

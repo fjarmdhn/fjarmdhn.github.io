@@ -17,7 +17,10 @@ export function Navbar() {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <span className="hidden text-sm font-bold tracking-tight sm:block">
+          Fajar<span className="text-accent dark:text-accent-dark">.</span>
+        </span>
         <nav aria-label="Primary" className="flex gap-4 overflow-x-auto text-sm font-medium sm:gap-6">
           {links.map((l) => (
             <a

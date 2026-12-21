@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { profile } from '../data/profile'
+import { projects } from '../data/projects'
+import { coreStack } from '../data/skills'
 import { Contact } from './Contact'
 import { Hero } from './Hero'
 
@@ -10,6 +12,16 @@ test('hero shows the name as the only h1, the tagline, and both buttons', () => 
   expect(screen.getByText('Backend Developer — Laravel · ERP & SaaS systems')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'View projects' })).toHaveAttribute('href', '#projects')
   expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact')
+})
+
+test('hero shows the portrait, the fact strip and the core stack', () => {
+  render(<Hero />)
+  expect(screen.getByRole('img', { name: `Portrait of ${profile.name}` })).toHaveAttribute('src', '/images/profile.webp')
+  const facts = screen.getByRole('list', { name: 'Key facts' })
+  expect(facts).toHaveTextContent(`${projects.length}`)
+  expect(facts).toHaveTextContent('~30%')
+  const stack = screen.getByRole('list', { name: 'Core stack' })
+  for (const s of coreStack) expect(stack).toHaveTextContent(s)
 })
 
 test('external links open safely', () => {

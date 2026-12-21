@@ -1,7 +1,7 @@
 import { experience } from './experience'
 import { profile } from './profile'
 import { earlierWork, projects } from './projects'
-import { skillGroups } from './skills'
+import { coreStack, skillGroups } from './skills'
 
 const all = [...projects, ...earlierWork]
 
@@ -52,3 +52,8 @@ test('experience lists two roles, newest first, each with bullets', () => {
   for (const e of experience) expect(e.bullets.length, e.role).toBeGreaterThanOrEqual(2)
 })
 
+test('core stack items all appear in a skill group', () => {
+  const known = skillGroups.flatMap((g) => g.skills)
+  expect(coreStack.length).toBeGreaterThan(0)
+  for (const s of coreStack) expect(known, s).toContain(s)
+})
