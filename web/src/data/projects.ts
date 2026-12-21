@@ -42,8 +42,8 @@ export const projects: Project[] = [
     id: 'bumi-paseban',
     title: 'Bumi Paseban',
     status: 'private',
-    summary: 'Details coming soon.', // TODO(fajar): describe project, role and stack
-    role: '',
+    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): stack, live URL, 1-line detail
+    role: 'Built the website.',
     stack: [],
   },
 ]
