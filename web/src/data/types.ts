@@ -30,5 +30,6 @@ export interface Profile {
   email: string
   github: string
   linkedin: string
+  cv: { en: string; id: string }
   about: string
 }
