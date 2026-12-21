@@ -39,7 +39,7 @@ test('about text spells out no numbers', () => {
 })
 
 test('tagline matches the spec', () => {
-  expect(profile.tagline).toBe('Backend Developer — Laravel · ERP & SaaS systems')
+  expect(profile.tagline).toBe('Full-Stack Developer — Laravel · React · ERP & SaaS systems')
 })
 
 test('skill groups are Backend, Frontend, Tools & DevOps and none is empty', () => {
