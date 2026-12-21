@@ -1,4 +1,4 @@
-// Builds the CV as PDF (ID + EN). Usage: node cv/build.mjs
+// Builds the CV as PDF (ID + EN). Usage: npm run cv (see cv/README.md)
 // Public build (no phone, +portfolio email) -> public/cv/. Apply build (phone, real email) -> out dir given by CV_APPLY_DIR.
 import { writeFileSync, mkdirSync, rmSync, existsSync, statSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
