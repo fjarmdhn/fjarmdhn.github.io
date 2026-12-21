@@ -6,7 +6,7 @@ export const experience: ExperienceItem[] = [
     company: 'PT. Andalan Fluid Sistem',
     period: 'Feb 2024 – Present',
     bullets: [
-      'Develop new features and maintain core modules of the company internal ERP system using Laravel and MySQL.',
+      'Develop new features and maintain core modules of the company internal ERP and Cylinder Management System (CMS) using Laravel, MySQL and React.',
       'Own features end to end, from database and API to React screens, working with other developers and the business team.',
       'Troubleshoot and tune slow endpoints; moving large collections from transform to each cut memory use by up to ~30%.',
     ],
@@ -16,7 +16,7 @@ export const experience: ExperienceItem[] = [
     company: 'Freelance',
     period: 'Jun 2023 – Present',
     bullets: [
-      'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap or Tailwind on the front end.',
+      'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap, Tailwind or React on the front end, including a multi-tenant SaaS POS and a company-profile website.',
       'Applied web security basics: input validation and sanitisation, encryption and user authentication.',
       'Built dynamic applications for client requirements, including content management systems and interactive features.',
     ],

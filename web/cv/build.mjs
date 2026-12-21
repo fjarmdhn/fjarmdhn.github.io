@@ -55,6 +55,7 @@ for (const [name, v] of Object.entries(variants)) {
     const f = join(tmp, `${name}-${lang}.html`)
     writeFileSync(f, html(content[lang], v)); if (process.env.CV_KEEP_HTML) writeFileSync(join(process.env.CV_KEEP_HTML, `${name}-${lang}.html`), html(content[lang], v))
     const out = join(v.dir, `CV-Muhamad-Fajar-Ramadhan-${lang.toUpperCase()}.pdf`)
+    rmSync(out, { force: true })
     execFileSync(edge, ['--headless=new', '--disable-gpu', `--user-data-dir=${join(tmp, 'profile')}`, '--no-pdf-header-footer', `--print-to-pdf=${out}`, pathToFileURL(f).href], { stdio: 'ignore' })
     for (let i = 0; i < 100 && !(existsSync(out) && statSync(out).size > 0); i++) await new Promise((r) => setTimeout(r, 100))
     if (!existsSync(out)) throw new Error('PDF not written: ' + out)

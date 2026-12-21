@@ -25,7 +25,7 @@ export const content = {
         org: 'PT. Andalan Fluid Sistem · Kontrak',
         period: 'Feb 2024 – Sekarang',
         bullets: [
-          'Mengembangkan fitur baru dan memelihara berbagai modul inti pada sistem ERP internal perusahaan menggunakan Laravel dan MySQL.',
+          'Mengembangkan fitur baru dan memelihara berbagai modul inti pada sistem ERP dan Cylinder Management System (CMS) internal perusahaan menggunakan Laravel, MySQL, dan React.',
           'Mengerjakan fitur secara end-to-end, dari database dan API hingga layar React, bersama developer lain dan tim bisnis.',
           'Menganalisis dan mengoptimalkan endpoint yang lambat dengan Postman dan optimasi query; memindahkan koleksi data besar dari transform ke each menurunkan pemakaian memori hingga ~30%.',
           'Berkolaborasi dalam tim Agile dengan Git dan Trello.',
@@ -36,9 +36,9 @@ export const content = {
         org: 'Web Development · Freelance',
         period: 'Jun 2023 – Sekarang',
         bullets: [
-          'Merancang, membangun, dan merilis lebih dari 5 aplikasi web kustom end-to-end dengan Laravel di back-end serta Bootstrap atau Tailwind di antarmuka.',
+          'Merancang, membangun, dan merilis lebih dari 5 aplikasi web kustom end-to-end dengan Laravel di back-end serta Bootstrap, Tailwind, atau React di antarmuka, termasuk SaaS POS multi-tenant dan website profil perusahaan.',
           'Menerapkan dasar keamanan web: validasi data, sanitasi input, enkripsi, dan autentikasi pengguna.',
-          'Membangun aplikasi dinamis sesuai kebutuhan klien, termasuk CMS dan fitur interaktif.',
+          'Membangun aplikasi dinamis sesuai kebutuhan klien, termasuk CMS untuk website profil perusahaan dan fitur interaktif.',
         ],
       },
     ],
@@ -47,7 +47,9 @@ export const content = {
       ['SMKN 1 Ciomas', 'Rekayasa Perangkat Lunak · nilai rata-rata 84', '2018 – 2021'],
     ],
     portfolio: [
-      ['Web Development', 'Sistem ERP (Laravel, React) · Cylinder Management System (Laravel, React) · SaaS POS multi-tenant (Laravel, React) · Sistem Service AC (Laravel, Bootstrap) · Website Pengaduan Masyarakat (Laravel, Bootstrap) · Website Profil Hotel & Resort (Laravel, Bootstrap) · Website Profil Andalan Remanufacturing (Laravel, Tailwind)'],
+      ['Web Dev · Andalan', 'Sistem ERP (Laravel, React) · Cylinder Management System, web internal perusahaan (Laravel, React)'],
+      ['Web Dev · Freelance', 'SaaS POS multi-tenant (Laravel, React) · Website Profil AFS Manufacture (Laravel, Tailwind)'],
+      ['Proyek lain', 'Sistem Service AC (Laravel, Bootstrap) · Website Pengaduan Masyarakat (Laravel, Bootstrap) · Website Profil Hotel & Resort (Laravel, Bootstrap)'],
       ['Web Design (UI/UX)', 'Website Furniture · Website Agency · Website Boarding House · Website Coffee Shop (Figma, lihat dribbble.com/fjarmdhn)'],
     ],
   },
@@ -64,7 +66,7 @@ export const content = {
         org: 'PT. Andalan Fluid Sistem · Contract',
         period: 'Feb 2024 – Present',
         bullets: [
-          'Develop new features and maintain core modules of the company’s internal ERP system using Laravel and MySQL.',
+          'Develop new features and maintain core modules of the company’s internal ERP and Cylinder Management System (CMS) using Laravel, MySQL and React.',
           'Own features end to end, from database and API to React screens, working with other developers and the business team.',
           'Troubleshoot and tune slow endpoints with Postman and query optimisation; moving large collections from transform to each cut memory use by up to ~30%.',
           'Work in an Agile team using Git and Trello.',
@@ -75,9 +77,9 @@ export const content = {
         org: 'Web Development · Freelance',
         period: 'Jun 2023 – Present',
         bullets: [
-          'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap or Tailwind on the front end.',
+          'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap, Tailwind or React on the front end, including a multi-tenant SaaS POS and a company-profile website.',
           'Applied web security basics: input validation and sanitisation, encryption and user authentication.',
-          'Built dynamic applications for client requirements, including a CMS and interactive features.',
+          'Built dynamic applications for client requirements, including a CMS for a company-profile website and interactive features.',
         ],
       },
     ],
@@ -86,7 +88,9 @@ export const content = {
       ['SMKN 1 Ciomas', 'Software Engineering · average grade 84', '2018 – 2021'],
     ],
     portfolio: [
-      ['Web Development', 'ERP system (Laravel, React) · Cylinder Management System (Laravel, React) · Multi-tenant SaaS POS (Laravel, React) · Air-conditioner service system (Laravel, Bootstrap) · Public complaints website (Laravel, Bootstrap) · Hotel & resort website (Laravel, Bootstrap) · Andalan Remanufacturing company profile (Laravel, Tailwind)'],
+      ['Web Dev · Andalan', 'ERP system (Laravel, React) · Cylinder Management System, internal company web app (Laravel, React)'],
+      ['Web Dev · Freelance', 'Multi-tenant SaaS POS (Laravel, React) · AFS Manufacture company profile (Laravel, Tailwind)'],
+      ['Other projects', 'Air-conditioner service system (Laravel, Bootstrap) · Public complaints website (Laravel, Bootstrap) · Hotel & resort website (Laravel, Bootstrap)'],
       ['Web Design (UI/UX)', 'Furniture website · Agency website · Boarding house website · Coffee shop website (Figma, see dribbble.com/fjarmdhn)'],
     ],
   },
