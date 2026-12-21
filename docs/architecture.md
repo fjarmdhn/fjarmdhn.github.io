@@ -45,12 +45,11 @@ Why this stack: the spec compared static HTML, React and Astro, and chose React 
 │   │   ├── theme/          resolveTheme() and the useTheme hook
 │   │   └── test/           Test setup
 │   ├── public/             Static files served as-is: cv/, images/, favicon, robots.txt
-│   ├── scripts/            optimize-images.mjs (+ its test)
+│   ├── scripts/            optimize-images.mjs (+ its test), source/ (original images), source/ (original images)
 │   └── cv/                 CV builders and the single CV content file
 ├── docs/                   This documentation and the design records
 ├── .github/workflows/      pages.yml: build and deploy web/ to GitHub Pages
-└── index.html, css/, js/,  Legacy static site (live from `main` until cut-over)
-    images/, *.html
+└── README.md               Project overview
 ```
 
 ## Page structure
