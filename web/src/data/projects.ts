@@ -69,8 +69,8 @@ export const earlierWork: Project[] = [
     id: 'bumi-paseban',
     title: 'Bumi Paseban',
     status: 'archived',
-    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): add a 1-line detail if wanted
+    summary: 'Company-profile website for Bumi Paseban, a hotel and resort.',
     role: 'Built the website.',
-    stack: ['Laravel'],
+    stack: ['Laravel', 'Bootstrap'],
   },
 ]

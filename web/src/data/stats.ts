@@ -5,7 +5,7 @@ export interface Stat {
   label: string
 }
 
-const CAREER_START = new Date('2024-02-01')
+const CAREER_START = new Date('2023-06-01')
 
 /** Whole years elapsed between two dates. */
 export function yearsSince(start: Date, now: Date): number {
@@ -18,7 +18,7 @@ export function yearsSince(start: Date, now: Date): number {
 
 export function buildStats(now: Date = new Date()): Stat[] {
   return [
-    { value: `${yearsSince(CAREER_START, now)}+`, label: 'Years building business systems' },
+    { value: `${yearsSince(CAREER_START, now)}+`, label: 'Years building web applications' },
     { value: String(projects.length), label: 'Featured projects' },
     { value: '~30%', label: 'Less memory on large API responses' },
   ]
