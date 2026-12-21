@@ -93,6 +93,15 @@ export const earlierWork: Project[] = [
     url: 'https://dribbble.com/shots/23464108-Web-Design-Boarding-House',
   },
   {
+    id: 'design-coffee-shop',
+    title: 'Coffee Shop Website',
+    status: 'archived',
+    summary: 'UI/UX design of a coffee shop website, made in Figma.',
+    role: 'Designer.',
+    stack: ['Figma'],
+    url: 'https://dribbble.com/shots/23484932-FJ-Coffe-Shop-Web-Design',
+  },
+  {
     id: 'bumi-paseban',
     title: 'Bumi Paseban',
     status: 'archived',
