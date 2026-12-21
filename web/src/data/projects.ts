@@ -41,10 +41,10 @@ export const projects: Project[] = [
   {
     id: 'bumi-paseban',
     title: 'Bumi Paseban',
-    status: 'private',
-    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): stack, live URL, 1-line detail
+    status: 'archived',
+    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): add a 1-line detail if wanted
     role: 'Built the website.',
-    stack: [],
+    stack: ['Laravel'],
   },
 ]
 
