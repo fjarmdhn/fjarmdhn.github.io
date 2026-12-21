@@ -61,3 +61,17 @@ test('Projects lists every featured and earlier project and the "Earlier work" h
   }
   expect(screen.getByRole('heading', { name: 'Earlier work' })).toBeInTheDocument()
 })
+
+test('a card without a screenshot shows a numbered panel; a card with one does not', () => {
+  const { container, rerender } = render(<ProjectCard project={base} index={0} />)
+  expect(container.querySelector('[data-testid="project-panel"]')).toHaveTextContent('01')
+  rerender(<ProjectCard project={{ ...base, image: '/images/x.webp' }} index={0} />)
+  expect(container.querySelector('[data-testid="project-panel"]')).toBeNull()
+})
+
+test('the numbered panel is hidden from assistive tech', () => {
+  const { container } = render(<ProjectCard project={base} index={2} />)
+  const panel = container.querySelector('[data-testid="project-panel"]')
+  expect(panel).toHaveTextContent('03')
+  expect(panel).toHaveAttribute('aria-hidden', 'true')
+})

@@ -1,7 +1,7 @@
 import { experience } from './experience'
 import { profile } from './profile'
 import { earlierWork, projects } from './projects'
-import { skillGroups } from './skills'
+import { coreStack, skillGroups } from './skills'
 
 const all = [...projects, ...earlierWork]
 
@@ -55,4 +55,10 @@ test('experience lists two roles, newest first, each with bullets', () => {
 test('no public copy contains customer names from internal reports', () => {
   const text = JSON.stringify([profile, projects, earlierWork, experience])
   expect(text).not.toMatch(/Elang Perdana|Amman|Raihan/i)
+})
+
+test('core stack items all appear in a skill group', () => {
+  const known = skillGroups.flatMap((g) => g.skills)
+  expect(coreStack.length).toBeGreaterThan(0)
+  for (const s of coreStack) expect(known, s).toContain(s)
 })

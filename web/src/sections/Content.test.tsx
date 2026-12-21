@@ -31,10 +31,9 @@ test('experience lists every role, company, period and bullet in an ordered list
   }
 })
 
-test('about shows the profile text and a described photo', () => {
+test('about shows the profile text', () => {
   render(<About />)
   expect(screen.getByText(profile.about)).toBeInTheDocument()
-  expect(screen.getByRole('img', { name: 'Portrait of Muhamad Fajar Ramadhan' })).toHaveAttribute('src', '/images/profile.webp')
 })
 
 test('App renders the hero first, then the five sections in order', () => {

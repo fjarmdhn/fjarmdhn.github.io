@@ -19,7 +19,7 @@ export default function App() {
         <About />
         <Contact />
       </main>
-      <footer className="mx-auto max-w-5xl px-4 py-10 text-sm text-neutral-500 dark:text-neutral-400">
+      <footer className="mx-auto max-w-6xl px-4 py-10 text-sm text-neutral-500 dark:text-neutral-400">
         © {new Date().getFullYear()} {profile.name}
       </footer>
     </>
