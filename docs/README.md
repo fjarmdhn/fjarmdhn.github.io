@@ -1,6 +1,6 @@
 # Documentation
 
-Documentation for the `fjarmdhn.github.io` portfolio. The new site lives in [`web/`](../web) on the `redesign` branch. The old static site is still at the repository root until cut-over.
+Documentation for the `fjarmdhn.github.io` portfolio. The site lives in [`web/`](../web). The previous static site was removed and is preserved at git tag `legacy-site`.
 
 ## Start here
 
@@ -9,7 +9,7 @@ Documentation for the `fjarmdhn.github.io` portfolio. The new site lives in [`we
 | [Architecture](architecture.md) | Understand how the app is built: stack, folders, data flow, theming, testing, quality gates |
 | [Development](development.md) | Run, test and build the site locally, and re-generate images |
 | [Content guide](content-guide.md) | Change text, projects, skills or experience, and follow the privacy rules |
-| [Deployment](deployment.md) | Ship to GitHub Pages: cut-over checklist, workflow, rollback |
+| [Deployment](deployment.md) | Ship to GitHub Pages: release checklist, workflow, rollback |
 | [CV builder](../web/cv/README.md) | Generate the CV as PDF and Word (ID and EN) |
 
 ## Design records
