@@ -14,12 +14,12 @@ test('every private project has no url and no image', () => {
   }
 })
 
-test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture, Bumi Paseban in order', () => {
-  expect(projects.map((p) => p.title)).toEqual(['ERP', 'CMS', 'SaaS POS', 'AFS Manufacture', 'Bumi Paseban'])
+test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () => {
+  expect(projects.map((p) => p.title)).toEqual(['ERP', 'CMS', 'SaaS POS', 'AFS Manufacture'])
 })
 
-test('earlier work is Service AC, Pengaduan, Web Profile', () => {
-  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile'])
+test('earlier work is Service AC, Pengaduan, Web Profile, Bumi Paseban', () => {
+  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Bumi Paseban'])
 })
 
 test('project ids are unique', () => {

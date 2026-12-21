@@ -1,6 +1,6 @@
 import type { Project } from './types'
 
-// All featured projects are private/no-link until Fajar confirms what can be public.
+// Featured projects are private/no-link until Fajar confirms what can be public.
 export const projects: Project[] = [
   {
     id: 'erp',
@@ -38,14 +38,6 @@ export const projects: Project[] = [
     role: 'Backend and admin panel.',
     stack: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js'],
   },
-  {
-    id: 'bumi-paseban',
-    title: 'Bumi Paseban',
-    status: 'archived',
-    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): add a 1-line detail if wanted
-    role: 'Built the website.',
-    stack: ['Laravel'],
-  },
 ]
 
 export const earlierWork: Project[] = [
@@ -75,5 +67,13 @@ export const earlierWork: Project[] = [
     role: 'Designer.',
     stack: ['Figma'],
     image: '/images/webprofil.webp',
+  },
+  {
+    id: 'bumi-paseban',
+    title: 'Bumi Paseban',
+    status: 'archived',
+    summary: 'Company-profile website for Bumi Paseban.', // TODO(fajar): add a 1-line detail if wanted
+    role: 'Built the website.',
+    stack: ['Laravel'],
   },
 ]
