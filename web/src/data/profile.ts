@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: 'Muhamad Fajar Ramadhan',
   title: 'Backend Developer',
   tagline: 'Backend Developer — Laravel · ERP & SaaS systems',
-  email: 'hello@example.com', // TODO(fajar): real contact email
+  email: 'mfajarramadhan211@gmail.com',
   github: 'https://github.com/fjarmdhn',
   linkedin: 'https://www.linkedin.com/in/fjarmdhn/',
   about:
