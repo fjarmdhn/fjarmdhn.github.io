@@ -6,7 +6,7 @@ export const experience: ExperienceItem[] = [
     company: 'PT. Andalan Fluid Sistem',
     period: 'Feb 2024 – Present',
     bullets: [
-      'Build and maintain modules of the company ERP in Laravel, including leave management, asset tracking, production dashboards and payment workflows.',
+      'Develop new features and maintain core modules of the company internal ERP system using Laravel and MySQL.',
       'Own features end to end, from database and API to React screens, working with other developers and the business team.',
       'Troubleshoot and tune slow endpoints; moving large collections from transform to each cut memory use by up to ~30%.',
     ],
