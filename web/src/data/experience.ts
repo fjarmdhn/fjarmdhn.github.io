@@ -2,7 +2,7 @@ import type { ExperienceItem } from './types'
 
 export const experience: ExperienceItem[] = [
   {
-    role: 'Web Developer',
+    role: 'Back End Developer',
     company: 'PT. Andalan Fluid Sistem',
     period: 'Feb 2024 – Present',
     bullets: [

@@ -18,8 +18,8 @@ test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () =>
   expect(projects.map((p) => p.title)).toEqual(['ERP', 'CMS', 'SaaS POS', 'AFS Manufacture'])
 })
 
-test('earlier work is Service AC, Pengaduan, Web Profile, Bumi Paseban', () => {
-  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Bumi Paseban'])
+test('earlier work lists the older builds and the UI/UX designs', () => {
+  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Furniture Website', 'Agency Website', 'Boarding House Website', 'Bumi Paseban'])
 })
 
 test('project ids are unique', () => {
@@ -48,7 +48,7 @@ test('skill groups are Backend, Frontend, Tools & DevOps and none is empty', () 
 })
 
 test('experience lists two roles, newest first, each with bullets', () => {
-  expect(experience.map((e) => e.role)).toEqual(['Web Developer', 'Freelance Full Stack Developer'])
+  expect(experience.map((e) => e.role)).toEqual(['Back End Developer', 'Freelance Full Stack Developer'])
   for (const e of experience) expect(e.bullets.length, e.role).toBeGreaterThanOrEqual(2)
 })
 
@@ -70,4 +70,12 @@ test('freelance role starts in June 2023 and is ongoing', () => {
 test('Bumi Paseban is described as a hotel and resort website', () => {
   const bp = earlierWork.find((p) => p.id === 'bumi-paseban')
   expect(bp?.summary).toMatch(/hotel/i)
+})
+
+test('UI/UX design cards link to their Dribbble shots', () => {
+  for (const t of ['Furniture Website', 'Agency Website', 'Boarding House Website']) {
+    const p = earlierWork.find((x) => x.title === t)
+    expect(p?.url, t).toMatch(/^https:\/\/dribbble\.com\/shots\//)
+    expect(p?.stack, t).toEqual(['Figma'])
+  }
 })
