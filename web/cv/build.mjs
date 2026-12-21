@@ -18,7 +18,7 @@ body{font:10pt/1.5 'Segoe UI',Arial,sans-serif;color:#1c2330;width:210mm;height:
 header{border-bottom:2.2px solid #2546e6;padding-bottom:3.5mm;margin-bottom:4mm}
 h1{font-size:22pt;line-height:1.1;letter-spacing:-.3px;color:#0f1626}
 .title{font-size:11.5pt;font-weight:600;color:#2546e6;margin:1mm 0 2mm}
-.contact{font-size:8.8pt;color:#4a5568}.contact span+span:before{content:'  ·  ';color:#9aa5b8}
+.contact a{color:inherit;text-decoration:none}.contact{font-size:8.8pt;color:#4a5568}.contact span+span:before{content:'  ·  ';color:#9aa5b8}
 section{margin-top:4.8mm}
 h2{font-size:8.6pt;letter-spacing:1.6px;text-transform:uppercase;color:#2546e6;border-bottom:.8px solid #d5dbe8;padding-bottom:.8mm;margin-bottom:2mm}
 p{color:#2a3345}
@@ -31,7 +31,8 @@ ul{padding-left:4.2mm}li{margin-bottom:.7mm;color:#2a3345}li::marker{color:#2546
 `
 
 function html(c, v) {
-  const contact = [c.location, v.phone, v.email, c.web, c.github, c.linkedin].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')
+  const href = (x) => (x === v.email ? `mailto:${x}` : x === v.phone ? `tel:${x.replace(/[^+\d]/g, '')}` : /^[\w.-]+\.\w+(\/|$)/.test(x) ? `https://${x}` : null)
+  const contact = [c.location, v.phone, v.email, c.web, c.github, c.linkedin].filter(Boolean).map((x) => (href(x) ? `<span><a href="${href(x)}">${esc(x)}</a></span>` : `<span>${esc(x)}</span>`)).join('')
   const L = c.labels
   return `<!doctype html><html lang="${c.lang}"><meta charset="utf-8"><title>CV – ${c.name}</title><style>${css}</style><body>
 <header><h1>${c.name}</h1><div class="title">${c.title}</div><div class="contact">${contact}</div></header>

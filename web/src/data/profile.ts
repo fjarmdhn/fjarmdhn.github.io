@@ -9,5 +9,5 @@ export const profile: Profile = {
   linkedin: 'https://www.linkedin.com/in/fjarmdhn/',
   cv: { en: '/cv/CV-Muhamad-Fajar-Ramadhan-EN.pdf', id: '/cv/CV-Muhamad-Fajar-Ramadhan-ID.pdf' },
   about:
-    'I am a backend-focused web developer from Bogor. I studied software engineering at vocational school, graduating in 2021, and am now pursuing an undergraduate degree in Information Systems while building business systems with Laravel, from ERP modules to multi-tenant SaaS, plus the React screens on top of them. I like working with other people to ship web projects that are used every day.',
+    'I am a web developer from Bogor, mostly on the back-end side. Day to day I build business systems with Laravel, from ERP modules to multi-tenant SaaS, and connect them to React front ends. I graduated from vocational school in software engineering (2021) and am now studying for a Bachelor of Information Systems while working. I enjoy building apps that people really use every day, and learning alongside a team.',
 }
