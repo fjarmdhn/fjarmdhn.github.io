@@ -1,0 +1,86 @@
+import { experience } from './experience'
+import { profile } from './profile'
+import { earlierWork, projects } from './projects'
+import { coreStack, skillGroups } from './skills'
+
+const all = [...projects, ...earlierWork]
+
+test('every private project has no url and no image', () => {
+  const privates = all.filter((p) => p.status === 'private')
+  expect(privates.length).toBeGreaterThan(0)
+  for (const p of privates) {
+    expect(p.url, p.title).toBeUndefined()
+    expect(p.image, p.title).toBeUndefined()
+  }
+})
+
+test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () => {
+  expect(projects.map((p) => p.title)).toEqual(['ERP', 'CMS', 'SaaS POS', 'AFS Manufacture'])
+})
+
+test('earlier work lists the older builds and the UI/UX designs', () => {
+  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website', 'Bumi Paseban'])
+})
+
+test('project ids are unique', () => {
+  const ids = all.map((p) => p.id)
+  expect(new Set(ids).size).toBe(ids.length)
+})
+
+test('urls are https and image paths are /images/*.webp', () => {
+  for (const p of all) {
+    if (p.url) expect(p.url, p.title).toMatch(/^https:\/\//)
+    if (p.image) expect(p.image, p.title).toMatch(/^\/images\/.+\.webp$/)
+  }
+})
+
+test('about text spells out no numbers', () => {
+  expect(profile.about).not.toMatch(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|hundred|thousand)\b/i)
+})
+
+test('tagline matches the spec', () => {
+  expect(profile.tagline).toBe('Full-Stack Developer — Laravel · React · ERP & SaaS systems')
+})
+
+test('skill groups are Backend, Frontend, Tools & DevOps and none is empty', () => {
+  expect(skillGroups.map((g) => g.name)).toEqual(['Backend', 'Frontend', 'Tools & DevOps'])
+  for (const g of skillGroups) expect(g.skills.length, g.name).toBeGreaterThan(0)
+})
+
+test('experience lists two roles, newest first, each with bullets', () => {
+  expect(experience.map((e) => e.role)).toEqual(['Back End Developer', 'Freelance Full Stack Developer'])
+  for (const e of experience) expect(e.bullets.length, e.role).toBeGreaterThanOrEqual(2)
+})
+
+test('no public copy contains customer names from internal reports', () => {
+  const text = JSON.stringify([profile, projects, earlierWork, experience])
+  expect(text).not.toMatch(/Elang Perdana|Amman|Raihan/i)
+})
+
+test('core stack items all appear in a skill group', () => {
+  const known = skillGroups.flatMap((g) => g.skills)
+  expect(coreStack.length).toBeGreaterThan(0)
+  for (const s of coreStack) expect(known, s).toContain(s)
+})
+
+test('earlier work uses numbered panels, not old screenshots', () => {
+  for (const p of earlierWork) expect(p.image, p.title).toBeUndefined()
+})
+
+test('freelance role starts in June 2023 and is ongoing', () => {
+  const freelance = experience.find((e) => e.role === 'Freelance Full Stack Developer')
+  expect(freelance?.period).toBe('Jun 2023 – Present')
+})
+
+test('Bumi Paseban is described as a hotel and resort website', () => {
+  const bp = earlierWork.find((p) => p.id === 'bumi-paseban')
+  expect(bp?.summary).toMatch(/hotel/i)
+})
+
+test('UI/UX design cards link to their Dribbble shots', () => {
+  for (const t of ['Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website']) {
+    const p = earlierWork.find((x) => x.title === t)
+    expect(p?.url, t).toMatch(/^https:\/\/dribbble\.com\/shots\//)
+    expect(p?.stack, t).toEqual(['Figma'])
+  }
+})
