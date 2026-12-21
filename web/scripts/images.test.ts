@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { earlierWork, projects } from '../src/data/projects'
 
 const pub = join(__dirname, '..', 'public')
-const required = ['profile', 'serviceac', 'pengaduan', 'webprofil']
+const required = ['profile']
 
 test.each(required)('/images/%s.webp exists and is under 200 KB', (name) => {
   const file = join(pub, 'images', `${name}.webp`)

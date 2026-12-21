@@ -48,7 +48,6 @@ export const earlierWork: Project[] = [
     summary: 'Order system where customers book AC repair or maintenance and providers manage and track orders. Built with two teammates.',
     role: 'Developer in a team of three.',
     stack: ['Laravel', 'Bootstrap', 'MySQL'],
-    image: '/images/serviceac.webp',
   },
   {
     id: 'pengaduan',
@@ -57,7 +56,6 @@ export const earlierWork: Project[] = [
     summary: 'Public complaints website with separate dashboards for citizens, officers and admins. Built as a vocational school competency project.',
     role: 'Solo developer.',
     stack: ['CodeIgniter', 'Bootstrap', 'MySQL'],
-    image: '/images/pengaduan.webp',
   },
   {
     id: 'web-profile',
@@ -66,7 +64,6 @@ export const earlierWork: Project[] = [
     summary: 'UI/UX design of a personal portfolio website, from layout and colours to every page state.',
     role: 'Designer.',
     stack: ['Figma'],
-    image: '/images/webprofil.webp',
   },
   {
     id: 'bumi-paseban',
