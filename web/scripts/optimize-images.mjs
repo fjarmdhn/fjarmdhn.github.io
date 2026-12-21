@@ -1,4 +1,4 @@
-// Converts the profile photo from the old site (repo root /images) to resized WebP in public/images.
+// Converts the profile photo source (web/scripts/source/profile.png) to resized WebP in public/images.
 // Re-runnable: `npm run images`. Lower `quality` for a file if it exceeds the 200 KB budget.
 import { mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -10,7 +10,7 @@ const out = join(root, 'web', 'public', 'images')
 mkdirSync(out, { recursive: true })
 
 const jobs = [
-  { src: 'images/Group 40.png', name: 'profile', width: 800, quality: 80 },
+  { src: 'web/scripts/source/profile.png', name: 'profile', width: 800, quality: 80 },
 ]
 
 for (const j of jobs) {

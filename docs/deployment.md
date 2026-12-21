@@ -4,9 +4,9 @@
 
 | Item | State |
 | --- | --- |
-| Live site | Legacy static site, GitHub Pages "Deploy from a branch" (`main`, `/`) |
-| New site | `web/` on branch `redesign`, not live |
-| Workflow | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml) exists but is inert until the Pages source is switched |
+| Live site | The React site from `web/`, deployed by GitHub Actions (Pages source: **GitHub Actions**) |
+| Workflow | [`.github/workflows/pages.yml`](../.github/workflows/pages.yml), runs on every push to `main` and on manual dispatch |
+| Legacy site | Removed from `main`. Preserved at git tag `legacy-site` |
 
 ## How the workflow works
 
@@ -17,9 +17,9 @@ Triggers: push to `main`, or manual run (`workflow_dispatch`).
 
 A failing test or type error stops the deploy. Runs do not overlap (`concurrency: pages`, no cancel mid-deploy).
 
-## Pre-cut-over checklist
+## Pre-release checklist
 
-Do these on a `npm run build && npm run preview` build (http://localhost:4173).
+Run these on a `npm run build && npm run preview` build (http://localhost:4173) before merging a significant change to `main`.
 
 - [ ] `npm test`, `npm run typecheck`, `npm run build` all pass.
 - [ ] Keyboard walk-through: skip link, nav links, theme toggle, buttons, all reachable and visible when focused.
@@ -31,14 +31,23 @@ Do these on a `npm run build && npm run preview` build (http://localhost:4173).
 - [ ] Lighthouse (mobile) re-run; record the results in `web/README.md`.
 - [ ] The owner has approved the preview.
 
-## Cut-over (needs the owner's approval)
+The first release (2026-12-21) went live without the keyboard and 375 px checks; run them on the next change.
 
-1. Merge `redesign` into `main`.
-2. Remove the old root site: `index.html`, `css/`, `js/`, `images/`, `blog.html`, `pengaduan.html`, `serviceac.html`, `webprofil.html`. First check that `npm run images` no longer needs `images/Group 40.png`. The generated `web/public/images/profile.webp` is already committed.
-3. In the repository: Settings → Pages → Source → **GitHub Actions**.
-4. Watch the "Deploy to GitHub Pages" run. When it is green, open `https://fjarmdhn.github.io` and repeat the smoke checks below.
+## Release process
 
-Order matters: if Pages is switched to Actions before the merge, `main` has no deploy workflow to run. If the legacy files are deleted before the merge, the old site breaks.
+Every push to `main` builds and deploys. Use a pull request so tests run on your branch's merge before it goes live.
+
+1. Work on a branch and open a pull request into `main`.
+2. Run the pre-release checklist above.
+3. Merge only with the owner's approval.
+4. Watch the "Deploy to GitHub Pages" run (Actions tab). When it is green, run the smoke checks below.
+
+### History: first cut-over (2026-12-21)
+
+1. `redesign` was merged into `main` (PR #1).
+2. Pages source was switched from "Deploy from a branch" to **GitHub Actions**, then the workflow was run manually.
+3. Tag `legacy-site` was created on the merge commit, which still contained the old site.
+4. The old root files (`index.html`, `css/`, `js/`, `images/`, `blog.html`, `pengaduan.html`, `serviceac.html`, `webprofil.html`) were removed in a follow-up PR. The profile photo source moved to `web/scripts/source/profile.png`.
 
 ## Smoke checks after deploy
 
@@ -46,13 +55,13 @@ Order matters: if Pages is switched to Actions before the merge, `main` has no d
 - Both CV PDFs download.
 - Theme toggle works and persists after a reload.
 - `https://fjarmdhn.github.io/robots.txt` responds.
-- Old deep links (`/blog.html`, `/serviceac.html`, `/pengaduan.html`, `/webprofil.html`) will return 404 after the old pages are removed. Decide whether to add redirects if any of them are linked from elsewhere (for example a LinkedIn profile).
+- Old deep links (`/blog.html`, `/serviceac.html`, `/pengaduan.html`, `/webprofil.html`) return 404 now that the legacy pages are gone. If any of them is linked from elsewhere (for example a LinkedIn profile), update that link.
 
 ## Rollback
 
 - **Fast:** in the repository, Actions → the last good "Deploy to GitHub Pages" run → Re-run jobs.
 - **Source revert:** `git revert` the merge commit on `main`; the workflow redeploys the previous build.
-- **Back to the legacy site:** Settings → Pages → Source → "Deploy from a branch", `main` `/`. This only works while the legacy files are still in `main`, so keep a tag (for example `legacy-site`) on the last commit that has them before deleting them.
+- **Back to the legacy site:** the old files are no longer on `main`. To restore them, check out the tag (`git switch -c legacy-restore legacy-site`), and either set Pages source to "Deploy from a branch" on that branch or copy the files back. The tag is pushed to `origin`.
 
 ## Notes
 

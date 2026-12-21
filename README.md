@@ -8,10 +8,9 @@ Live site: https://fjarmdhn.github.io
 
 | Branch | Contents | State |
 | --- | --- | --- |
-| `main` | Legacy static site (HTML, Bootstrap) | Live |
-| `redesign` | New React site in [`web/`](web), CV builders, documentation | Under review, not yet live |
+| `main` | New React site in [`web/`](web), CV builders, documentation | Live |
 
-The new site replaces the old one at cut-over. The steps are in [docs/deployment.md](docs/deployment.md).
+The previous static site (HTML, Bootstrap) was removed and is preserved at git tag `legacy-site`. Release steps are in [docs/deployment.md](docs/deployment.md).
 
 ## The new site
 
@@ -25,7 +24,6 @@ A single-page, fast, accessible portfolio with light and dark themes.
 ## Quick start
 
 ```bash
-git switch redesign
 cd web
 npm install
 npm run dev
@@ -39,7 +37,6 @@ Other commands (`test`, `build`, `preview`, `images`, `cv`, `cv:docx`) are liste
 web/          New site and CV builders (active work)
 docs/         Documentation and design records
 .github/      GitHub Pages deployment workflow
-index.html, css/, js/, images/, *.html   Legacy site (removed at cut-over)
 ```
 
 ## Documentation
@@ -50,7 +47,7 @@ index.html, css/, js/, images/, *.html   Legacy site (removed at cut-over)
 | [docs/architecture.md](docs/architecture.md) | Stack, structure, data model, theming, tests |
 | [docs/development.md](docs/development.md) | Local setup, commands, images, troubleshooting |
 | [docs/content-guide.md](docs/content-guide.md) | Editing content and the privacy rules |
-| [docs/deployment.md](docs/deployment.md) | Cut-over checklist, workflow, rollback |
+| [docs/deployment.md](docs/deployment.md) | Release checklist, workflow, rollback |
 | [web/cv/README.md](web/cv/README.md) | CV builder (PDF and Word) |
 
 ## Contact
