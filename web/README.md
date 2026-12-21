@@ -15,7 +15,6 @@ React + TypeScript + Vite + Tailwind CSS v4. Content lives in `src/data/*.ts`; s
 
 ## Placeholders to replace (search `TODO(fajar)`)
 
-- `src/data/profile.ts`: contact email (`hello@example.com`).
 - `src/data/projects.ts`: Bumi Paseban details; project statuses (all featured projects are `private`, no links).
 - CV download: not added yet; add a button in `Hero`/`Contact` when the link exists.
 
