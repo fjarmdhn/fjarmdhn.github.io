@@ -1,3 +1,4 @@
+import { trackPointer } from '../components/pointer'
 import { Chip } from '../components/Chip'
 import { ExternalLink } from '../components/ExternalLink'
 import type { Project, ProjectStatus } from '../data/types'
@@ -16,20 +17,20 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
   const image = isPrivate ? undefined : project.image
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-neutral-800 dark:bg-neutral-900">
+    <article onMouseMove={trackPointer} className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-accent-dark/40">
       {!image && index !== undefined && (
         <div
           data-testid="project-panel"
           aria-hidden="true"
           className="flex h-28 items-end bg-gradient-to-br from-accent/15 via-accent/5 to-transparent px-5 pb-3 dark:from-accent-dark/20 dark:via-accent-dark/5"
         >
-          <span className="text-5xl font-extrabold tracking-tight text-accent/70 dark:text-accent-dark/70">
+          <span className="text-5xl font-extrabold tracking-tight text-accent/70 transition-transform duration-500 group-hover:translate-x-1.5 dark:text-accent-dark/70">
             {String(index + 1).padStart(2, '0')}
           </span>
         </div>
       )}
       {image && (
-        <img src={image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-video w-full object-cover object-top" />
+        <img src={image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-video w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
       )}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">

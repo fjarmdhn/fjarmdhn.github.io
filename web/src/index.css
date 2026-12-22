@@ -29,5 +29,137 @@
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0s !important;
   }
+}
+
+/* ---- Motion ---- */
+
+/* Scroll reveal: see components/Reveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance: staggered via --d */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.hero-in {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-photo {
+  animation: pop-in 1s cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+/* Rings behind the portrait breathe; glow drifts */
+@keyframes ring-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.55;
+  }
+}
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 4%, 0) scale(1.08);
+  }
+}
+.ring-pulse {
+  animation: ring-pulse 5s ease-in-out infinite;
+}
+.ring-pulse-slow {
+  animation: ring-pulse 7s ease-in-out 1s infinite;
+}
+.glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent);
+  animation: glow-drift 14s ease-in-out infinite;
+}
+.dark .glow {
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-dark) 20%, transparent), transparent);
+}
+
+/* Section title rule grows when the title is revealed */
+.title-rule {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.is-visible .title-rule {
+  transform: scaleX(1);
+}
+
+/* Cursor-following glow on cards: pair with trackPointer() */
+.spotlight {
+  position: relative;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent) 13%, transparent), transparent 70%);
+}
+.dark .spotlight::after {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent-dark) 16%, transparent), transparent 70%);
+}
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Slow light sweep across the accent part of the name */
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.shimmer {
+  color: transparent;
+  background-image: linear-gradient(100deg, #2546e6 30%, #6f8bff 50%, #2546e6 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 6s linear infinite;
+}
+.dark .shimmer {
+  background-image: linear-gradient(100deg, #8aa0ff 30%, #dbe3ff 50%, #8aa0ff 70%);
+}
+
+/* Section marker spins into place with its title */
+.marker {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  transform: rotate(-90deg) scale(0);
+}
+.is-visible .marker {
+  transform: rotate(0) scale(1);
 }
