@@ -1,6 +1,7 @@
 import { trackPointer } from '../components/pointer'
 import { Chip } from '../components/Chip'
 import { ExternalLink } from '../components/ExternalLink'
+import { caseStudies } from '../data/caseStudies'
 import type { Project, ProjectStatus } from '../data/types'
 
 const statusLabel: Record<ProjectStatus, string> = {
@@ -15,6 +16,7 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
   const isPrivate = project.status === 'private'
   const url = isPrivate ? undefined : project.url
   const image = isPrivate ? undefined : project.image
+  const hasCaseStudy = caseStudies.some((c) => c.id === project.id)
 
   return (
     <article onMouseMove={trackPointer} className="spotlight group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-accent-dark/40">
@@ -49,6 +51,14 @@ export function ProjectCard({ project, index }: { project: Project; index?: numb
               </li>
             ))}
           </ul>
+        )}
+        {hasCaseStudy && (
+          <a
+            href={`#/projects/${project.id}`}
+            className="text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent dark:text-accent-dark dark:focus-visible:outline-accent-dark"
+          >
+            Read case study<span className="sr-only"> {project.title}</span> <span aria-hidden="true">→</span>
+          </a>
         )}
         {url && (
           <ExternalLink href={url} className="text-sm font-medium text-accent dark:text-accent-dark">

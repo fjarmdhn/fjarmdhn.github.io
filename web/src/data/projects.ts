@@ -7,8 +7,8 @@ export const projects: Project[] = [
     title: 'ERP',
     status: 'private',
     summary:
-      'Internal ERP for an industrial company, rebuilt from a legacy codebase: work orders, delivery orders, invoices, approvals, leave and asset tracking. Tuning large API responses cut memory use by up to ~30%.',
-    role: 'Backend-first, full-stack: Laravel modules, APIs and the React screens.',
+      'Internal ERP for an industrial company, built from scratch: work orders, delivery orders, invoices, approvals, leave and asset tracking. Tuning large API responses cut memory use by up to ~30%.',
+    role: 'Full-stack: Laravel modules, APIs and the React screens.',
     stack: ['Laravel', 'PHP', 'React', 'REST API'],
   },
   {
