@@ -1,4 +1,4 @@
-import { buildStats, yearsSince } from './stats'
+import { yearsSince } from './stats'
 
 const start = new Date('2024-02-01')
 
@@ -9,10 +9,4 @@ test.each([
   ['2026-12-21', 2],
 ])('yearsSince(2024-02-01, %s) = %i', (now, expected) => {
   expect(yearsSince(start, new Date(now))).toBe(expected)
-})
-
-test('buildStats lists years and the approved memory figure', () => {
-  const stats = buildStats(new Date('2026-12-21'))
-  expect(stats.map((s) => s.value)).toEqual(['3+', '~30%'])
-  expect(stats).toHaveLength(2)
 })

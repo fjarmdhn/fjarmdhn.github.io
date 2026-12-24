@@ -14,8 +14,8 @@ test('every private project has no url and no image', () => {
   }
 })
 
-test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () => {
-  expect(projects.map((p) => p.title)).toEqual(['ERP', 'CMS', 'SaaS POS', 'AFS Manufacture'])
+test('featured projects lead with SaaS POS, then ERP, CMS, AFS Manufacture', () => {
+  expect(projects.map((p) => p.title)).toEqual(['SaaS POS', 'ERP', 'CMS', 'AFS Manufacture'])
 })
 
 test('earlier work lists the older builds and the UI/UX designs', () => {
@@ -90,4 +90,10 @@ test('AFS Manufacture lists the confirmed stack', () => {
 
 test('the hotel and resort website is marked as freelance work', () => {
   expect(earlierWork.find((p) => p.id === 'bumi-paseban')?.role).toMatch(/freelance/i)
+})
+
+test('only SaaS POS shows a screenshot, and company work stays private', () => {
+  expect(projects[0]).toMatchObject({ status: 'in-development', image: '/images/saas-pos-cashier.webp' })
+  expect(projects.filter((p) => p.image).map((p) => p.id)).toEqual(['saas-pos'])
+  for (const id of ['erp', 'cms']) expect(projects.find((p) => p.id === id)?.status).toBe('private')
 })

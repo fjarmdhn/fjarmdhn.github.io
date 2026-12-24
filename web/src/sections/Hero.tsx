@@ -1,11 +1,10 @@
 import { useRef, type CSSProperties } from 'react'
 import { Chip } from '../components/Chip'
-import { CountUp } from '../components/CountUp'
 import { ExternalLink } from '../components/ExternalLink'
 import { Reveal } from '../components/Reveal'
 import { useInView } from '../components/useInView'
 import { coreStack } from '../data/skills'
-import { buildStats } from '../data/stats'
+import { CAREER_START, yearsSince } from '../data/stats'
 import { profile } from '../data/profile'
 
 const primary =
@@ -31,7 +30,7 @@ export function Hero() {
   }
   const [first, ...rest] = profile.name.split(' ')
   const last = rest.pop()
-  const stats = buildStats()
+  const years = yearsSince(CAREER_START, new Date())
 
   return (
     <section ref={heroRef} data-away={away || undefined} aria-label="Introduction" className="relative mx-auto max-w-6xl px-4 pt-12 sm:pt-20">
@@ -46,7 +45,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            Open to full-stack roles
+            {`Open to full-stack roles · ${years}+ years`}
           </p>
           <p style={d(100)} className="hero-in text-sm font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">Hello, I'm</p>
           <h1 style={d(200)} className="hero-in mt-3 text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
@@ -94,18 +93,8 @@ export function Hero() {
         </div>
       </div>
 
-      <Reveal className="mt-16 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-        <ul aria-label="Key facts" className="grid divide-neutral-200 sm:grid-cols-2 sm:divide-x dark:divide-neutral-800">
-          {stats.map((s) => (
-            <li key={s.label} className="group rounded-xl px-6 py-5 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/60">
-              <p className="text-3xl font-bold tracking-tight transition-colors group-hover:text-accent dark:group-hover:text-accent-dark">
-                <CountUp value={s.value} />
-              </p>
-              <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{s.label}</p>
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap items-center gap-3 border-t border-neutral-200 px-6 py-4 dark:border-neutral-800">
+      <Reveal className="mt-16 border-t border-neutral-200 pt-6 dark:border-neutral-800">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">Core stack</span>
           <ul aria-label="Core stack" className="flex flex-wrap gap-2">
             {coreStack.map((s) => (

@@ -3,6 +3,16 @@ import type { Project } from './types'
 // Featured projects are private/no-link until Fajar confirms what can be public.
 export const projects: Project[] = [
   {
+    id: 'saas-pos',
+    title: 'SaaS POS',
+    status: 'in-development',
+    summary:
+      'A point-of-sale for barbershops and salons that keeps the queue, cash, staff commissions and shift closing in one place, across several branches.',
+    role: 'Built solo: product rules, database, API and web front end.',
+    stack: ['Laravel', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'React Query'],
+    image: '/images/saas-pos-cashier.webp',
+  },
+  {
     id: 'erp',
     title: 'ERP',
     status: 'private',
@@ -19,15 +29,6 @@ export const projects: Project[] = [
       'Internal web app at the same company: Cylinder Management System, which tracks assets, warehouses, movements, repairs, condition inspections and hour meters, with roles, permissions and reports.',
     role: 'Backend API and React frontend, as part of my job.',
     stack: ['Laravel', 'React', 'TypeScript', 'Tailwind CSS', 'React Query'],
-  },
-  {
-    id: 'saas-pos',
-    title: 'SaaS POS',
-    status: 'private',
-    summary:
-      'Multi-tenant point-of-sale for service businesses such as barbershops: queues, staff commissions, shift closing, multiple branches and subscription billing.',
-    role: 'Freelance: backend API and React frontend.',
-    stack: ['Laravel', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'React Query'],
   },
   {
     id: 'afs-manufacture',

@@ -23,11 +23,11 @@ test('hero offers the CV in English and Indonesian as PDF downloads', () => {
   expect(id).toHaveAttribute('download')
 })
 
-test('hero shows the portrait, the fact strip and the core stack', () => {
+test('hero shows the portrait, years of experience and the core stack', () => {
   render(<Hero />)
   expect(screen.getByRole('img', { name: `Portrait of ${profile.name}` })).toHaveAttribute('src', '/images/profile.webp')
-  const facts = screen.getByRole('list', { name: 'Key facts' })
-  expect(facts).toHaveTextContent('~30%')
+  expect(screen.getByText(/Open to full-stack roles · \d+\+ years/)).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'Key facts' })).toBeNull()
   const stack = screen.getByRole('list', { name: 'Core stack' })
   for (const s of coreStack) expect(stack).toHaveTextContent(s)
 })

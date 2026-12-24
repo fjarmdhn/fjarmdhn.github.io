@@ -3,6 +3,7 @@ export interface CaseStudy {
   title: string
   intro: string
   stack: string[]
+  screenshots?: { src: string; alt: string; caption: string }[]
   sections: {
     heading: string
     text?: string
@@ -20,6 +21,18 @@ export const caseStudies: CaseStudy[] = [
     intro:
       'A multi-tenant point-of-sale for service businesses that do not have a cashier system yet, such as barbershops, salons and spas. I build it on my own, and it is still in development.',
     stack: ['Laravel', 'PHP', 'PostgreSQL', 'React', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'Sanctum'],
+    screenshots: [
+      {
+        src: '/images/saas-pos-cashier.webp',
+        alt: 'Cashier screen with two items in the order',
+        caption: 'Cashier: services and products, pay now or later. The interface is in Indonesian; all data is demo data.',
+      },
+      {
+        src: '/images/saas-pos-queue.webp',
+        alt: 'Queue board with waiting and in-service customers',
+        caption: 'Queue board: who is waiting, who is being served and by whom.',
+      },
+    ],
     sections: [
       {
         heading: 'The problem',

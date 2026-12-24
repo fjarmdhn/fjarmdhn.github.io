@@ -19,6 +19,19 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </li>
         ))}
       </ul>
+      {study.screenshots?.map((shot) => (
+        <figure key={shot.src} className="mt-8">
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width={1366}
+            height={854}
+            loading="lazy"
+            className="w-full rounded-2xl border border-neutral-200 shadow-sm dark:border-neutral-800"
+          />
+          <figcaption className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">{shot.caption}</figcaption>
+        </figure>
+      ))}
       {study.sections.map((s) => (
         <section key={s.heading} className="mt-10">
           <h2 className="mb-3 text-xl font-semibold">{s.heading}</h2>

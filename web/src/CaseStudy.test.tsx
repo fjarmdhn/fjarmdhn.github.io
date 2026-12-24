@@ -42,3 +42,11 @@ test('case studies never publish internal counts', () => {
   // No three-digit figures and no commit talk.
   expect(JSON.stringify(caseStudies)).not.toMatch(/\b\d{3}\b|commit/i)
 })
+
+test('the SaaS POS page shows its demo screenshots with descriptions', () => {
+  window.location.hash = '#/projects/saas-pos'
+  render(<App />)
+  expect(screen.getByRole('img', { name: /cashier screen/i })).toHaveAttribute('src', '/images/saas-pos-cashier.webp')
+  expect(screen.getByRole('img', { name: /queue board/i })).toHaveAttribute('src', '/images/saas-pos-queue.webp')
+  window.location.hash = ''
+})
