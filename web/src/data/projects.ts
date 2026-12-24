@@ -36,7 +36,7 @@ export const projects: Project[] = [
     summary:
       'Backend CMS and REST API for a manufacturing company-profile website, with an admin panel for content and a product-request flow that emails enquiries.',
     role: 'Freelance: backend and admin panel.',
-    stack: ['Laravel', 'PHP', 'Tailwind CSS', 'Alpine.js'],
+    stack: ['Laravel', 'React', 'TypeScript', 'Tailwind CSS'],
   },
 ]
 
@@ -106,7 +106,7 @@ export const earlierWork: Project[] = [
     title: 'Bumi Paseban',
     status: 'archived',
     summary: 'Company-profile website for Bumi Paseban, a hotel and resort.',
-    role: 'Built the website.',
+    role: 'Freelance: built the website.',
     stack: ['Laravel', 'Bootstrap'],
   },
 ]

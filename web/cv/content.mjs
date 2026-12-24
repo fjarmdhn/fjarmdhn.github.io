@@ -48,8 +48,8 @@ export const content = {
     ],
     portfolio: [
       ['Web Dev · Andalan', 'Sistem ERP (Laravel, React) · Cylinder Management System, web internal perusahaan (Laravel, React)'],
-      ['Web Dev · Freelance', 'SaaS POS multi-tenant (Laravel, React) · Website Profil AFS Manufacture (Laravel, Tailwind)'],
-      ['Proyek lain', 'Sistem Service AC (Laravel, Bootstrap) · Website Pengaduan Masyarakat (Laravel, Bootstrap) · Website Profil Hotel & Resort (Laravel, Bootstrap)'],
+      ['Web Dev · Freelance', 'SaaS POS multi-tenant (Laravel, React) · Website Profil AFS Manufacture (Laravel, React, Tailwind) · Website Profil Hotel & Resort (Laravel, Bootstrap)'],
+      ['Proyek lain', 'Sistem Service AC (Laravel, Bootstrap) · Website Pengaduan Masyarakat (Laravel, Bootstrap)'],
       ['Web Design (UI/UX)', 'Website Furniture · Website Agency · Website Boarding House · Website Coffee Shop (Figma, lihat dribbble.com/fjarmdhn)'],
     ],
   },
@@ -89,8 +89,8 @@ export const content = {
     ],
     portfolio: [
       ['Web Dev · Andalan', 'ERP system (Laravel, React) · Cylinder Management System, internal company web app (Laravel, React)'],
-      ['Web Dev · Freelance', 'Multi-tenant SaaS POS (Laravel, React) · AFS Manufacture company profile (Laravel, Tailwind)'],
-      ['Other projects', 'Air-conditioner service system (Laravel, Bootstrap) · Public complaints website (Laravel, Bootstrap) · Hotel & resort website (Laravel, Bootstrap)'],
+      ['Web Dev · Freelance', 'Multi-tenant SaaS POS (Laravel, React) · AFS Manufacture company profile (Laravel, React, Tailwind) · Hotel & resort website (Laravel, Bootstrap)'],
+      ['Other projects', 'Air-conditioner service system (Laravel, Bootstrap) · Public complaints website (Laravel, Bootstrap)'],
       ['Web Design (UI/UX)', 'Furniture website · Agency website · Boarding house website · Coffee shop website (Figma, see dribbble.com/fjarmdhn)'],
     ],
   },

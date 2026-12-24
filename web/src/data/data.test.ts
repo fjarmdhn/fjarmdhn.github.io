@@ -79,3 +79,12 @@ test('UI/UX design cards link to their Dribbble shots', () => {
     expect(p?.stack, t).toEqual(['Figma'])
   }
 })
+
+test('AFS Manufacture lists the confirmed stack', () => {
+  const afs = projects.find((p) => p.id === 'afs-manufacture')
+  expect(afs?.stack).toEqual(['Laravel', 'React', 'TypeScript', 'Tailwind CSS'])
+})
+
+test('the hotel and resort website is marked as freelance work', () => {
+  expect(earlierWork.find((p) => p.id === 'bumi-paseban')?.role).toMatch(/freelance/i)
+})
