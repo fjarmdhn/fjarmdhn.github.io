@@ -17,7 +17,7 @@ export const experience: ExperienceItem[] = [
     company: 'Freelance',
     period: 'Jun 2023 – Present',
     bullets: [
-      'Designed, built and shipped more than 5 custom web applications end to end, with Laravel on the back end and Bootstrap, Tailwind or React on the front end, including a multi-tenant SaaS POS and a company-profile website.',
+      'Built web applications end to end with Laravel and React, Tailwind or Bootstrap, including a company-profile website with its CMS, a hotel & resort website, and a multi-tenant SaaS POS (in development).',
       'Applied web security basics: input validation and sanitisation, encryption and user authentication.',
       'Built dynamic applications for client requirements, including content management systems and interactive features.',
     ],
