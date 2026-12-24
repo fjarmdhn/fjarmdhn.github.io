@@ -5,7 +5,7 @@ const common = {
   linkedin: 'linkedin.com/in/fjarmdhn',
   location: 'Bogor',
   skills: [
-    ['Backend', 'PHP (Laravel), MySQL (relational design, query optimization), REST API, CodeIgniter'],
+    ['Backend', 'PHP (Laravel), MySQL (relational design, query optimization), PostgreSQL, REST API, CodeIgniter'],
     ['Frontend', 'React, TypeScript, Tailwind CSS, JavaScript, HTML/CSS, Bootstrap'],
     ['Tools', 'Git (GitHub/GitLab), Postman, Trello, Figma'],
   ],

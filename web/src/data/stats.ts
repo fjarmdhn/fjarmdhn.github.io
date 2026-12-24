@@ -1,5 +1,3 @@
-import { projects } from './projects'
-
 export interface Stat {
   value: string
   label: string
@@ -19,7 +17,6 @@ export function yearsSince(start: Date, now: Date): number {
 export function buildStats(now: Date = new Date()): Stat[] {
   return [
     { value: `${yearsSince(CAREER_START, now)}+`, label: 'Years building web applications' },
-    { value: String(projects.length), label: 'Featured projects' },
     { value: '~30%', label: 'Less memory on large API responses' },
   ]
 }

@@ -19,7 +19,7 @@ header{border-bottom:2.2px solid #2546e6;padding-bottom:3.5mm;margin-bottom:4mm}
 h1{font-size:22pt;line-height:1.1;letter-spacing:-.3px;color:#0f1626}
 .title{font-size:11.5pt;font-weight:600;color:#2546e6;margin:1mm 0 2mm}
 .contact a{color:inherit;text-decoration:none}.contact{font-size:8.8pt;color:#4a5568}.contact span+span:before{content:'  ·  ';color:#9aa5b8}
-section{margin-top:4.8mm}
+section{margin-top:3.8mm}
 h2{font-size:8.6pt;letter-spacing:1.6px;text-transform:uppercase;color:#2546e6;border-bottom:.8px solid #d5dbe8;padding-bottom:.8mm;margin-bottom:2mm}
 p{color:#2a3345}
 .job{margin-bottom:2.6mm}.row{display:flex;justify-content:space-between;align-items:baseline}

@@ -95,7 +95,7 @@ export function Hero() {
       </div>
 
       <Reveal className="mt-16 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-        <ul aria-label="Key facts" className="grid divide-neutral-200 sm:grid-cols-3 sm:divide-x dark:divide-neutral-800">
+        <ul aria-label="Key facts" className="grid divide-neutral-200 sm:grid-cols-2 sm:divide-x dark:divide-neutral-800">
           {stats.map((s) => (
             <li key={s.label} className="group rounded-xl px-6 py-5 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/60">
               <p className="text-3xl font-bold tracking-tight transition-colors group-hover:text-accent dark:group-hover:text-accent-dark">

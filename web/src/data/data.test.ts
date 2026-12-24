@@ -19,7 +19,7 @@ test('featured projects are ERP, CMS, SaaS POS, AFS Manufacture in order', () =>
 })
 
 test('earlier work lists the older builds and the UI/UX designs', () => {
-  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'Web Profile', 'Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website', 'Bumi Paseban'])
+  expect(earlierWork.map((p) => p.title)).toEqual(['Service AC', 'Pengaduan', 'UI/UX Design', 'Bumi Paseban'])
 })
 
 test('project ids are unique', () => {
@@ -72,12 +72,15 @@ test('Bumi Paseban is described as a hotel and resort website', () => {
   expect(bp?.summary).toMatch(/hotel/i)
 })
 
-test('UI/UX design cards link to their Dribbble shots', () => {
-  for (const t of ['Furniture Website', 'Agency Website', 'Boarding House Website', 'Coffee Shop Website']) {
-    const p = earlierWork.find((x) => x.title === t)
-    expect(p?.url, t).toMatch(/^https:\/\/dribbble\.com\/shots\//)
-    expect(p?.stack, t).toEqual(['Figma'])
-  }
+test('the UI/UX design work is one card linking to the Dribbble profile', () => {
+  const designs = earlierWork.filter((p) => p.stack.includes('Figma'))
+  expect(designs).toHaveLength(1)
+  expect(designs[0].url).toBe('https://dribbble.com/fjarmdhn')
+})
+
+test('PostgreSQL is listed as a skill and on the SaaS POS card', () => {
+  expect(skillGroups.find((g) => g.name === 'Backend')?.skills).toContain('PostgreSQL')
+  expect(projects.find((p) => p.id === 'saas-pos')?.stack).toContain('PostgreSQL')
 })
 
 test('AFS Manufacture lists the confirmed stack', () => {
