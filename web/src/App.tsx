@@ -14,7 +14,7 @@ export default function App() {
     <>
       <ScrollProgress />
       <Navbar />
-      <main id="main">
+      <main id="main" className="overflow-x-clip">
         <Hero />
         <Projects />
         <Skills />

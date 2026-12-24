@@ -7,7 +7,7 @@ import { profile } from '../data/profile'
 export function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <Reveal>
+      <Reveal from="zoom">
         <div onMouseMove={trackPointer} className="spotlight rounded-3xl border border-accent/20 bg-gradient-to-br from-accent/10 via-white to-white p-8 sm:p-12 dark:border-accent-dark/20 dark:from-accent-dark/10 dark:via-neutral-900 dark:to-neutral-900">
         <p className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
           Have a project <span className="text-accent dark:text-accent-dark">in mind?</span>

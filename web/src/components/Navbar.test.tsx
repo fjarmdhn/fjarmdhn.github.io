@@ -63,3 +63,39 @@ test('a stored choice overrides the OS preference, and junk falls back to it', (
   render(<Navbar />)
   expect(screen.getByRole('button', { name: 'Dark mode' })).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('the brand logo links to the top', () => {
+  render(<Navbar />)
+  const brand = screen.getByRole('link', { name: 'Fajar, back to top' })
+  expect(brand).toHaveAttribute('href', '#main')
+  expect(brand.querySelector('svg')).not.toBeNull()
+})
+
+test('the menu button opens and closes the menu', async () => {
+  render(<Navbar />)
+  const button = screen.getByRole('button', { name: 'Menu' })
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+  expect(button).toHaveAttribute('aria-controls', screen.getByRole('navigation', { name: 'Primary' }).id)
+  await userEvent.click(button)
+  expect(button).toHaveAttribute('aria-expanded', 'true')
+  await userEvent.click(button)
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('choosing a link closes the menu', async () => {
+  render(<Navbar />)
+  const button = screen.getByRole('button', { name: 'Menu' })
+  await userEvent.click(button)
+  await userEvent.click(screen.getByRole('link', { name: 'Skills' }))
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('Escape closes the menu and returns focus to the button', async () => {
+  render(<Navbar />)
+  const button = screen.getByRole('button', { name: 'Menu' })
+  await userEvent.click(button)
+  await userEvent.tab()
+  await userEvent.keyboard('{Escape}')
+  expect(button).toHaveAttribute('aria-expanded', 'false')
+  expect(button).toHaveFocus()
+})

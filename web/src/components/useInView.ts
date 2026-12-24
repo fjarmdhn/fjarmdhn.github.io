@@ -1,25 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** True once the element has scrolled into view. Without IntersectionObserver (old browsers, jsdom) it is true from the start, so content is never hidden. */
+/**
+ * `seen` turns true when the element scrolls into view and false again once it has fully left,
+ * so entrance animations replay. `away` is true while it is fully off screen.
+ * Without IntersectionObserver (old browsers, jsdom) content is never hidden.
+ */
 export function useInView<T extends Element>(threshold = 0.15) {
   const ref = useRef<T>(null)
   const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined')
+  const [away, setAway] = useState(false)
 
   useEffect(() => {
     const el = ref.current
-    if (seen || !el) return
+    if (!el || typeof IntersectionObserver === 'undefined') return
     const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setSeen(true)
-          io.disconnect()
-        }
+      (entries) => {
+        const entry = entries[entries.length - 1]
+        if (!entry) return
+        setAway(!entry.isIntersecting)
+        if (!entry.isIntersecting) setSeen(false)
+        else if (entry.intersectionRatio >= threshold) setSeen(true)
       },
-      { threshold, rootMargin: '0px 0px -8% 0px' },
+      { threshold: [0, threshold], rootMargin: '0px 0px -8% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [seen, threshold])
+  }, [threshold])
 
-  return [ref, seen] as const
+  return [ref, seen, away] as const
 }

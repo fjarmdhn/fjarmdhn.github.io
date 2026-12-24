@@ -3,6 +3,7 @@ import { Chip } from '../components/Chip'
 import { CountUp } from '../components/CountUp'
 import { ExternalLink } from '../components/ExternalLink'
 import { Reveal } from '../components/Reveal'
+import { useInView } from '../components/useInView'
 import { coreStack } from '../data/skills'
 import { buildStats } from '../data/stats'
 import { profile } from '../data/profile'
@@ -15,6 +16,7 @@ const secondary =
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties
 
 export function Hero() {
+  const [heroRef, , away] = useInView<HTMLElement>(0.05)
   const tilt = useRef<HTMLDivElement>(null)
   const onTilt = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = tilt.current
@@ -32,7 +34,7 @@ export function Hero() {
   const stats = buildStats()
 
   return (
-    <section aria-label="Introduction" className="relative mx-auto max-w-6xl px-4 pt-12 sm:pt-20">
+    <section ref={heroRef} data-away={away || undefined} aria-label="Introduction" className="relative mx-auto max-w-6xl px-4 pt-12 sm:pt-20">
       <div
         aria-hidden="true"
         className="glow pointer-events-none absolute -right-10 -top-10 -z-10 h-[34rem] w-[34rem] max-w-full"

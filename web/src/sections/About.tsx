@@ -5,7 +5,7 @@ import { profile } from '../data/profile'
 export function About() {
   return (
     <Section id="about" title="About">
-      <Reveal>
+      <Reveal from="right">
         <p className="max-w-3xl text-xl leading-relaxed text-neutral-700 sm:text-2xl dark:text-neutral-300">{profile.about}</p>
       </Reveal>
     </Section>

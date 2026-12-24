@@ -23,7 +23,10 @@ export function CountUp({ value }: { value: string }) {
       setN(Math.round(target * (1 - Math.pow(1 - p, 3))))
       if (p < 1) raf = requestAnimationFrame(tick)
     })
-    return () => cancelAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(raf)
+      setN(0)
+    }
   }, [canAnimate, seen, target])
 
   if (!canAnimate || !match) return <span ref={ref}>{value}</span>
